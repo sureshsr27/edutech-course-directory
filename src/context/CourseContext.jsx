@@ -11,6 +11,7 @@ export const CourseProvider = ({ children }) => {
   const [error] = useState("");
 
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [instructor, setInstructor] = useState("All");
   const [sortBy, setSortBy] = useState("name");
@@ -27,12 +28,17 @@ export const CourseProvider = ({ children }) => {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const handler = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(handler);
+  }, [search]);
+
   const filteredCourses = useMemo(() => {
     let result = [...courses];
 
-    if (search) {
+    if (debouncedSearch) {
       result = result.filter((item) =>
-        item.name.toLowerCase().includes(search.toLowerCase())
+        item.name.toLowerCase().includes(debouncedSearch.toLowerCase())
       );
     }
 
@@ -53,44 +59,44 @@ export const CourseProvider = ({ children }) => {
     }
 
     return result;
-  }, [courses, search, category, instructor, sortBy]);
+  }, [courses, debouncedSearch, category, instructor, sortBy]);
 
-  const totalPages = Math.ceil(filteredCourses.length / perPage);
+  const totalPages = useMemo(() => Math.ceil(filteredCourses.length / perPage), [filteredCourses.length]);
 
-  const paginatedCourses = filteredCourses.slice(
+  const paginatedCourses = useMemo(() => filteredCourses.slice(
     (page - 1) * perPage,
     page * perPage
-  );
+  ), [filteredCourses, page]);
 
   useEffect(() => {
     setPage(1);
-  }, [search, category, instructor, sortBy]);
+  }, [debouncedSearch, category, instructor, sortBy]);
 
-  const categories = ["All", ...new Set(courses.map((c) => c.category))];
-  const instructors = ["All", ...new Set(courses.map((c) => c.instructor))];
+  const categories = useMemo(() => ["All", ...new Set(courses.map((c) => c.category))], [courses]);
+  const instructors = useMemo(() => ["All", ...new Set(courses.map((c) => c.instructor))], [courses]);
+
+  const value = useMemo(() => ({
+    loading,
+    error,
+    search,
+    setSearch,
+    category,
+    setCategory,
+    instructor,
+    setInstructor,
+    sortBy,
+    setSortBy,
+    page,
+    setPage,
+    totalPages,
+    categories,
+    instructors,
+    paginatedCourses,
+    filteredCourses
+  }), [loading, error, search, category, instructor, sortBy, page, totalPages, categories, instructors, paginatedCourses, filteredCourses]);
 
   return (
-    <CourseContext.Provider
-      value={{
-        loading,
-        error,
-        search,
-        setSearch,
-        category,
-        setCategory,
-        instructor,
-        setInstructor,
-        sortBy,
-        setSortBy,
-        page,
-        setPage,
-        totalPages,
-        categories,
-        instructors,
-        paginatedCourses,
-        filteredCourses
-      }}
-    >
+    <CourseContext.Provider value={value}>
       {children}
     </CourseContext.Provider>
   );
