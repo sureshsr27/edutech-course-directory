@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "React Masterclass",
+    "instructor": "John Doe",
+    "duration": "8 Weeks",
+    "category": "Frontend",
+    "rating": 4.8
+  },
+  {
+    "id": 2,
+    "name": "JavaScript Deep Dive",
+    "instructor": "Jane Smith",
+    "duration": "6 Weeks",
+    "category": "Frontend",
+    "rating": 4.7
+  },
+  {
+    "id": 3,
+    "name": "Node.js API Bootcamp",
+    "instructor": "Alex Ray",
+    "duration": "10 Weeks",
+    "category": "Backend",
+    "rating": 4.6
+  },
+  {
+    "id": 4,
+    "name": "UI UX Foundations",
+    "instructor": "Priya Nair",
+    "duration": "4 Weeks",
+    "category": "Design",
+    "rating": 4.5
+  },
+  {
+    "id": 5,
+    "name": "Redux in Practice",
+    "instructor": "John Doe",
+    "duration": "3 Weeks",
+    "category": "Frontend",
+    "rating": 4.4
+  },
+  {
+    "id": 6,
+    "name": "MongoDB Basics",
+    "instructor": "Alex Ray",
+    "duration": "5 Weeks",
+    "category": "Database",
+    "rating": 4.3
+  },
+  {
+    "id": 7,
+    "name": "Advanced CSS Systems",
+    "instructor": "Jane Smith",
+    "duration": "5 Weeks",
+    "category": "Frontend",
+    "rating": 4.9
+  },
+  {
+    "id": 8,
+    "name": "TypeScript for Teams",
+    "instructor": "Rahul Verma",
+    "duration": "4 Weeks",
+    "category": "Frontend",
+    "rating": 4.7
+  },
+  {
+    "id": 9,
+    "name": "System Design Intro",
+    "instructor": "Priya Nair",
+    "duration": "7 Weeks",
+    "category": "Architecture",
+    "rating": 4.6
+  }
+]
